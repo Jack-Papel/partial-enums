@@ -1,6 +1,6 @@
 [package]
 name = "partial-enums"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Split an enum's per-variant behavior across files; the match statements are generated."
 repository = "https://github.com/Jack-Papel/partial-enums"
