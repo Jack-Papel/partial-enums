@@ -9,23 +9,9 @@ pub mod factions;
 #[cfg(any())]
 pub mod ghost;
 
-#[partial_enum::partial_enum]
+#[partial_enum::define]
 #[derive(Debug, PartialEq, PartialOrd)]
-pub enum Role {}
-
-#[partial_enum::kind(Role)]
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum RoleKind {}
-
-#[partial_enum::dispatch]
-impl RoleKind {
-    pub fn max_count(&self) -> Option<u8> {
-        None
-    }
-}
-
-#[partial_enum::dispatch]
-impl Role {
+pub trait Role {
     pub fn name(&self) -> String;
 
     pub fn is_evil(&self) -> bool {
@@ -33,10 +19,15 @@ impl Role {
     }
 }
 
-#[partial_enum::partial_enum]
-pub enum Faction {}
+#[partial_enum::kind(Role)]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub trait RoleKind {
+    pub fn max_count(&self) -> Option<u8> {
+        None
+    }
+}
 
-#[partial_enum::dispatch]
-impl Faction {
+#[partial_enum::define]
+pub trait Faction {
     pub fn label(&self) -> &'static str;
 }

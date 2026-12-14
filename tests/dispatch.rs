@@ -1,14 +1,9 @@
 mod shapes {
-    #[partial_enum::partial_enum]
+    // The variants are the `#[partial_enum::variant]` blocks in the inline
+    // modules below, in order.
+    #[partial_enum::define]
     #[derive(Debug, Clone, PartialEq)]
-    pub enum Shape {
-        Circle(circle::Circle),
-        Square(square::Square),
-        Dot(dot::Dot),
-    }
-
-    #[partial_enum::dispatch]
-    impl Shape {
+    pub trait Shape {
         pub const ORIGIN: (f64, f64) = (0.0, 0.0);
 
         pub fn new_dot() -> Self {

@@ -1,5 +1,6 @@
-//! Variants discovered from the files next to `role/mod.rs`.
+//! Variants discovered across the crate, in module order.
 mod role;
+mod elsewhere;
 
 use role::{Faction, Role, RoleKind};
 
@@ -26,8 +27,15 @@ fn second_enum_in_the_same_module_only_takes_its_own_variants() {
 }
 
 #[test]
+fn variants_anywhere_in_the_crate_and_of_several_enums() {
+    assert_eq!(Role::from(elsewhere::Doctor).name(), "doctor");
+    assert!(!Role::from(elsewhere::Doctor).is_evil());
+    assert_eq!(Faction::from(elsewhere::Doctor).label(), "medical");
+}
+
+#[test]
 fn kind_enum_of_discovered_variants_skips_cfgd_ones() {
-    assert_eq!(RoleKind::ALL, &[RoleKind::Seer, RoleKind::Mafia]);
+    assert_eq!(RoleKind::ALL, &[RoleKind::Seer, RoleKind::Mafia, RoleKind::Doctor]);
     assert_eq!(RoleKind::Mafia.max_count(), Some(1));
     assert_eq!(RoleKind::Seer.max_count(), None);
     assert_eq!(RoleKind::from(&Role::from(role::seer::Seer)), RoleKind::Seer);

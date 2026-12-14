@@ -1,20 +1,8 @@
-//! Kind enums, `#[per_variant]` defaults and `#[into]`, with an explicit
-//! variant list (so method lists come from the variants' macros).
+//! Kind enums, `#[per_variant]` defaults and `#[into]`.
 mod pets {
-    #[partial_enum::partial_enum]
+    #[partial_enum::define]
     #[derive(Debug, Clone, PartialEq)]
-    pub enum Pet {
-        Dog(dog::Dog),
-        Cat(cat::Cat),
-        Fish(fish::Fish),
-    }
-
-    #[partial_enum::kind(Pet)]
-    #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-    pub enum Species {}
-
-    #[partial_enum::dispatch]
-    impl Pet {
+    pub trait Pet {
         pub fn species(&self) -> Species {
             Species::from(self)
         }
@@ -26,8 +14,9 @@ mod pets {
         }
     }
 
-    #[partial_enum::dispatch]
-    impl Species {
+    #[partial_enum::kind(Pet)]
+    #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+    pub trait Species {
         pub fn all_names() -> Vec<&'static str> {
             Self::ALL.iter().map(|s| s.name()).collect()
         }
